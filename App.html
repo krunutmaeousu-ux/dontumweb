@@ -1,0 +1,206 @@
+<style id="appCss">.chk{display:flex;gap:6px;align-items:center;margin:4px 0;font-size:.95rem;cursor:pointer;font-weight:400}.chk input{width:auto!important;margin:0}
+body.web{background:var(--bg);margin:0}.web-top{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:3px solid var(--wb);box-shadow:0 4px 18px rgba(15,23,42,.06)}.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+.web-top .wrap{display:flex;align-items:center;gap:12px;min-height:64px}.web-brand{display:flex;gap:10px;align-items:center;color:inherit;text-decoration:none;flex:none}.web-brand img{height:44px;border-radius:10px}.web-brand .lg{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--wb);color:#fff;font-size:1.4rem}.web-brand b{display:block;font-size:1.05rem;line-height:1.2}.web-brand small{color:var(--muted)}
+.web-nav{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}.web-nav .nav-link{padding:8px 10px;border-radius:10px;color:inherit;text-decoration:none;font-weight:600;display:block;width:auto;background:none}.web-nav .nav-link .ic{display:none}.web-nav .nav-link.on,.web-nav .nav-link:hover{background:var(--wb);color:#fff}.web-burger{display:none;margin-left:auto}
+@media(max-width:1060px){.web-burger{display:inline-grid}.web-nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--card);flex-direction:column;padding:8px 16px;box-shadow:0 10px 20px rgba(0,0,0,.1)}body.nav-open .web-nav{display:flex}}
+#view.web-view{padding:18px 16px 30px;max-width:1200px;margin:0 auto}.web-foot{background:#0f172a;color:#cbd5e1;padding:26px 0;margin-top:20px;font-size:.92rem}.web-foot a{color:#fff}
+.w-hero{border-radius:22px;color:#fff;padding:56px 36px;background:linear-gradient(120deg,var(--wb),#7c3aed 70%,#db2777);margin-bottom:16px;position:relative;overflow:hidden}.w-hero h1{font-size:2.2rem;margin:0}@media(max-width:700px){.w-hero{padding:30px 20px}.w-hero h1{font-size:1.6rem}}
+.ticker{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 14px;margin-bottom:16px;overflow:hidden}.ticker b{flex:none;color:#e11d48}.ticker span{white-space:nowrap;animation:tk 22s linear infinite}@keyframes tk{from{transform:translateX(60%)}to{transform:translateX(-100%)}}
+.cardx{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;color:inherit;text-decoration:none;transition:.2s}.cardx:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(15,23,42,.1)}.cardx .ph{aspect-ratio:16/9;background:center/cover #e2e8f0;display:grid;place-items:center;font-size:2.4rem}.cardx .bd{padding:12px 14px}.cardx h4{margin:6px 0 4px;font-size:1rem;line-height:1.4}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;cursor:zoom-in}
+.post-c{font-size:1.05rem;line-height:1.85}.post-c img{max-width:100%;border-radius:12px}.post-c iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px}
+.staffc{text-align:center}.staffc .av{width:110px;height:130px;border-radius:14px;object-fit:cover;background:#e2e8f0;display:grid;place-items:center;margin:0 auto 8px;font-size:2.6rem}
+.pager{display:flex;gap:4px;justify-content:center;margin:16px 0}.pager a{min-width:34px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);text-align:center;color:inherit;text-decoration:none}.pager a.on{background:var(--wb);color:#fff;border-color:var(--wb)}
+.ed-bar{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:4px}.thumbs{display:flex;flex-wrap:wrap;gap:6px}.thumbs label{position:relative}.thumbs img{width:90px;height:68px;object-fit:cover;border-radius:8px;display:block}.thumbs input{position:absolute;top:3px;left:3px;width:auto}</style>
+<script>
+(function () { var st = document.getElementById('appCss'); if (st) document.head.appendChild(st); })(); // ย้าย CSS ไปไว้ใน head (body ถูกสร้างใหม่ทุกครั้งที่เปลี่ยนเลย์เอาต์)
+/* เว็บไซต์โรงเรียน — หน้าจอ */
+function X() { return K.boot.extra || {}; }
+function thdFull(s) { return s ? thd(s, true) : ''; }
+function webColor() { document.documentElement.style.setProperty('--wb', X().color || '#0b6ec5'); }
+/* ---------- layout หน้าเว็บสาธารณะ (เมื่อยังไม่ได้ล็อกอิน) ---------- */
+var _admShell = shell;
+shell = function () {
+  webColor();
+  if (K.user) return _admShell();
+  document.body.className = 'web';
+  var nav = [['home', 'หน้าแรก'], ['news', 'ข่าวสาร']].concat((X().pages || []).slice(0, 3).map(function (p) { return ['page/' + p.slug, p.title]; })).concat([['staff', 'บุคลากร'], ['downloads', 'ดาวน์โหลด'], ['ita', 'ITA'], ['contact', 'ติดต่อ']]);
+  document.body.innerHTML = '<header class="web-top"><div class="wrap"><a class="web-brand" href="#/home">' + (K.boot.logo ? '<img src="' + esc(K.boot.logo) + '" alt="">' : '<span class="lg">' + ic('mortarboard') + '</span>') + '<span><b>' + esc(K.boot.school) + '</b><small>' + esc(X().en) + '</small></span></a>' +
+    '<nav class="side-nav web-nav" id="sideNav">' + nav.map(function (n) { var pg = n[0].split('/')[0]; return '<a class="nav-link" data-page="' + pg + '" href="#/' + n[0] + '" onclick="document.body.classList.remove(\'nav-open\')">' + esc(n[1]) + '</a>'; }).join('') + '</nav><button class="icon-btn web-burger" onclick="document.body.classList.toggle(\'nav-open\')">' + ic('list') + '</button></div></header>' +
+    '<main id="view" class="web-view"></main><span id="pageTitle" hidden></span>' +
+    '<footer class="web-foot"><div class="wrap grid g3"><div><b style="color:#fff">' + esc(K.boot.school) + '</b><br>' + esc(X().address) + '</div><div>' + ic('telephone') + ' ' + esc(X().phone) + '<br>' + ic('envelope') + ' ' + esc(X().email) + (X().facebook ? '<br>' + ic('facebook') + ' <a href="' + esc(X().facebook) + '" target="_blank">Facebook</a>' : '') + '</div><div style="text-align:right"><a href="javascript:showLogin()">' + ic('box-arrow-in-right') + ' เข้าสู่ระบบจัดการเว็บไซต์</a><br><small>พัฒนาโดย KruJet · app.krujet.com</small></div></div></footer>' + overlays();
+};
+function postCard(p, i) { return '<a class="cardx" href="#/post/' + esc(p.id) + '"><div class="ph" style="' + (p.cover ? 'background-image:url(\'' + esc(p.cover) + '\')' : 'background:linear-gradient(135deg,var(--v' + ((i || 0) % 7 + 1) + '),var(--wb));color:#fff') + '">' + (p.cover ? '' : ic('newspaper')) + '</div><div class="bd">' + badge(p.category, 'b0') + (p.pinned ? ' ' + badge('ปักหมุด', 'b3', 'pin') : '') + '<h4>' + esc(p.title) + '</h4><div class="small muted">' + ic('calendar3') + ' ' + thdFull(p.post_date) + ' · ' + ic('eye') + ' ' + num(p.views, 0) + '</div></div></a>'; }
+function zoomImg(src) { modal('', '<img src="' + esc(src) + '" style="width:100%;border-radius:12px">', 'image'); }
+
+/* ---------- หน้าแรก ---------- */
+K.pages.home = { title: 'หน้าแรก', icon: 'house', menu: true, public: true, group: 'เว็บไซต์', render: function () {
+  return api('~siteHome').then(function (d) {
+    var icons = ['people', 'person-workspace', 'door-open', 'trophy', 'star', 'book'];
+    return '<div class="w-hero" style="' + (d.hero ? 'background:linear-gradient(90deg,rgba(15,23,42,.78),rgba(15,23,42,.15)),url(\'' + esc(d.hero) + '\') center/cover' : '') + '"><div style="display:flex;gap:16px;align-items:center">' + (K.boot.logo ? '<img src="' + esc(K.boot.logo) + '" style="height:86px;border-radius:16px;background:#fff;padding:4px">' : '<div style="font-size:3.5rem">🏫</div>') + '<div><h1>' + esc(K.boot.school) + '</h1><p style="margin:4px 0 0;opacity:.9">' + esc(X().en) + '</p></div></div>' + (X().motto ? '<p style="margin-top:14px;font-size:1.15rem">“' + esc(X().motto) + '”</p>' : '') + '</div>' +
+      (d.announce ? '<div class="ticker"><b>' + ic('megaphone') + ' ประกาศ</b><span>' + esc(d.announce) + '</span></div>' : '') +
+      (d.stats.length ? '<div class="adm-kpis">' + d.stats.map(function (s, i) { return kpi('k' + (i % 8 + 1), esc(s.value), s.label, icons[i % 6]); }).join('') + '</div>' : '') +
+      '<div class="grid g-side"><div><h2>' + ic('newspaper') + ' ข่าวประชาสัมพันธ์</h2><div class="grid g2">' + d.news.map(postCard).join('') + '</div><p><a class="btn btn-light" href="#/news">ดูข่าวทั้งหมด ' + ic('arrow-right') + '</a></p>' +
+      (d.acts.length ? '<h2 style="margin-top:20px">' + ic('images') + ' ภาพกิจกรรม</h2><div class="gal">' + d.acts.map(function (p) { return '<a href="#/post/' + esc(p.id) + '" title="' + esc(p.title) + '"><img src="' + esc(p.cover) + '" alt=""></a>'; }).join('') + '</div>' : '') + '</div>' +
+      '<div><div class="card top center">' + (d.director.photo ? '<img src="' + esc(d.director.photo) + '" style="width:130px;height:150px;object-fit:cover;border-radius:16px">' : '<div style="font-size:4rem">👔</div>') + '<h3 style="justify-content:center;margin-bottom:0">' + esc(d.director.name || 'ผู้อำนวยการโรงเรียน') + '</h3><p class="small muted" style="margin-top:2px">ผู้อำนวยการ' + esc(K.boot.school) + '</p><p class="small" style="text-align:left">' + esc(d.director.greeting).replace(/\n/g, '<br>') + '</p></div>' +
+      (d.links.length ? '<div class="sec s4"><h3>' + ic('link-45deg') + ' ลิงก์ด่วน</h3><div class="in">' + d.links.map(function (l) { return l.image ? '<a href="' + esc(l.url) + '" target="_blank"><img src="' + esc(l.image) + '" alt="' + esc(l.title) + '" style="width:100%;border-radius:10px;margin-bottom:6px"></a>' : '<a class="list-row" style="text-decoration:none;color:inherit" href="' + esc(l.url) + '" target="_blank">' + ic('box-arrow-up-right') + ' <span class="grow">' + esc(l.title) + '</span></a>'; }).join('') + '</div></div>' : '') +
+      (d.proc.length ? '<div class="sec s2"><h3>' + ic('cart') + ' จัดซื้อจัดจ้าง</h3><div class="in">' + d.proc.map(function (p) { return '<a class="list-row small" style="text-decoration:none;color:inherit" href="#/post/' + esc(p.id) + '"><span class="grow">' + esc(p.title) + '</span><span class="muted">' + thd(p.post_date) + '</span></a>'; }).join('') + '</div></div>' : '') + '</div></div>';
+  });
+} };
+/* ---------- ข่าว ---------- */
+K.pages.news = { title: 'ข่าวสาร', icon: 'newspaper', menu: true, public: true, group: 'เว็บไซต์', render: function (arg) {
+  var p = String(arg || '').split('~'), cat = p[0] || '', pg = Number(p[1]) || 1, q = p[2] || '';
+  return api('newsList', cat, pg, q).then(function (d) {
+    return '<div class="pg-head"><h2>' + ic('newspaper') + ' ' + esc(cat || 'ข่าวสารทั้งหมด') + ' ' + badge(d.total + ' รายการ') + '</h2><span class="sp"></span><form id="nsForm" class="filter-bar" style="margin:0"><input class="inp" name="q" value="' + esc(q) + '" placeholder="ค้นหาข่าว"><button class="btn btn-sm">' + ic('search') + '</button></form></div>' +
+      '<div class="chips" style="margin-bottom:14px"><a class="chip' + (cat ? '' : ' on') + '" href="#/news">ทั้งหมด</a>' + X().cats.map(function (c, i) { return '<a class="chip' + (c === cat ? ' on' : '') + '" style="--cc:var(--v' + (i % 7 + 1) + ')" href="#/news/' + encodeURIComponent(c) + '">' + esc(c) + '</a>'; }).join('') + '</div>' +
+      (d.list.length ? '<div class="grid g3">' + d.list.map(postCard).join('') + '</div>' : '<div class="card center muted">ไม่พบข่าว</div>') +
+      (d.pages > 1 ? '<div class="pager">' + Array.apply(null, Array(d.pages)).map(function (x, i) { return '<a class="' + (i + 1 === d.page ? 'on' : '') + '" href="#/news/' + encodeURIComponent(cat + '~' + (i + 1) + '~' + q) + '">' + (i + 1) + '</a>'; }).join('') + '</div>' : '');
+  });
+}, after: function (arg) { $('#nsForm').onsubmit = function (e) { e.preventDefault(); go('news', String(arg || '').split('~')[0] + '~1~' + formData(this).q.trim()); }; } };
+K.pages.post = { title: 'ข่าว', icon: 'newspaper', public: true, render: function (id) {
+  return api('postView', id).then(function (p) {
+    document.title = p.title + ' · ' + K.boot.school;
+    var share = encodeURIComponent((K.boot.url || '') + '?p=post&id=' + p.id);
+    return '<div class="grid g-side"><article class="card top"><div>' + badge(p.category, 'b0') + '</div><h1 style="font-size:1.6rem;margin:8px 0">' + esc(p.title) + '</h1><div class="small muted">' + ic('calendar3') + ' ' + thdFull(p.post_date) + ' · ' + ic('eye') + ' ' + num(p.views, 0) + ' ครั้ง</div>' +
+      (p.ownCover ? '<p><img src="' + esc(p.ownCover) + '" style="width:100%;border-radius:14px"></p>' : '') + '<div class="post-c">' + p.body + '</div>' +
+      (p.attach ? '<p><a class="btn" href="' + esc(p.attach) + '" target="_blank">' + ic('paperclip') + ' ไฟล์แนบ</a></p>' : '') +
+      (p.images.length ? '<h3>' + ic('images') + ' ภาพกิจกรรม (' + p.images.length + ')</h3><div class="gal">' + p.images.map(function (s) { return '<img src="' + esc(s) + '" onclick="zoomImg(this.src)">'; }).join('') + '</div>' : '') +
+      '<div class="actions" style="margin-top:16px"><a class="btn btn-light btn-sm" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=' + share + '">' + ic('facebook') + ' แชร์ Facebook</a><a class="btn btn-light btn-sm" target="_blank" href="https://social-plugins.line.me/lineit/share?url=' + share + '">' + ic('line') + ' แชร์ LINE</a><a class="btn btn-light btn-sm" href="#/news">' + ic('arrow-left') + ' ข่าวทั้งหมด</a></div></article>' +
+      '<div><h3>' + ic('collection') + ' ข่าวในหมวดเดียวกัน</h3>' + (p.related.length ? p.related.map(postCard).join('<div style="height:10px"></div>') : '<p class="muted small">-</p>') + '</div></div>';
+  });
+} };
+K.pages.page = { title: 'เกี่ยวกับเรา', icon: 'info-circle', public: true, render: function (slug) {
+  return api('pageView', slug).then(function (p) { document.title = p.title + ' · ' + K.boot.school; return '<article class="card top"><h1 style="font-size:1.6rem;margin-top:0">' + esc(p.title) + '</h1><div class="post-c">' + p.body + '</div><p class="small muted">ปรับปรุงล่าสุด ' + thd(p.updated_at) + '</p></article>'; });
+} };
+K.pages.staff = { title: 'บุคลากร', icon: 'people', menu: true, public: true, group: 'เว็บไซต์', render: function () {
+  return api('~staffList').then(function (l) {
+    var g = {}, order = []; l.forEach(function (s) { var k = s.dept || 'บุคลากร'; if (!g[k]) { g[k] = []; order.push(k); } g[k].push(s); });
+    return '<div class="pg-head"><h2>' + ic('people') + ' ทำเนียบบุคลากร ' + badge(l.length + ' คน') + '</h2></div>' + (order.length ? order.map(function (k, i) { return '<div class="sec s' + (i % 6 + 1) + '"><h3>' + ic('diagram-3') + ' ' + esc(k) + '</h3><div class="in"><div class="grid g4">' + g[k].map(function (s) { return '<div class="staffc">' + (s.photo ? '<img class="av" src="' + esc(s.photo) + '">' : '<div class="av">👤</div>') + '<b>' + esc(s.name) + '</b><div class="small muted">' + esc(s.position) + '</div>' + (s.phone ? '<div class="small">' + ic('telephone') + ' ' + esc(s.phone) + '</div>' : '') + '</div>'; }).join('') + '</div></div></div>'; }).join('') : '<div class="card center muted">ยังไม่มีข้อมูลบุคลากร</div>');
+  });
+} };
+K.pages.downloads = { title: 'ดาวน์โหลด', icon: 'file-earmark-arrow-down', menu: true, public: true, group: 'เว็บไซต์', render: function () {
+  return api('~docsList').then(function (l) {
+    var g = {}, order = []; l.forEach(function (d) { var k = d.category || 'ทั่วไป'; if (!g[k]) { g[k] = []; order.push(k); } g[k].push(d); });
+    return '<div class="pg-head"><h2>' + ic('file-earmark-arrow-down') + ' เอกสารดาวน์โหลด</h2></div>' + (order.length ? order.map(function (k, i) { return '<div class="sec s' + (i % 6 + 1) + '"><h3>' + ic('folder2-open') + ' ' + esc(k) + '</h3><div class="in">' + g[k].map(function (d) { return '<div class="list-row"><div class="grow"><b>' + esc(d.title) + '</b><div class="small muted">' + thd(d.created_at) + ' · ดาวน์โหลด ' + num(d.downloads, 0) + ' ครั้ง</div></div><a class="btn btn-sm" href="' + esc(d.url) + '" target="_blank" onclick="api(\'~docHit\',\'' + esc(d.id) + '\')">' + ic('download') + ' เปิด</a></div>'; }).join('') + '</div></div>'; }).join('') : '<div class="card center muted">ยังไม่มีเอกสาร</div>');
+  });
+} };
+K.pages.ita = { title: 'ITA', icon: 'shield-check', menu: true, public: true, group: 'เว็บไซต์', render: function () {
+  return api('~itaList').then(function (l) {
+    return '<div class="pg-head"><h2>' + ic('shield-check') + ' การเปิดเผยข้อมูลสาธารณะ (ITA / OIT)</h2></div>' + table(['ตัวชี้วัด', 'รายการ', 'หลักฐาน/ลิงก์'], l.map(function (x) { return ['<b>' + esc(x.code) + '</b>', esc(x.title), x.links.length ? x.links.map(function (k) { return '<a href="' + esc(k.u) + '" target="_blank">' + ic('link-45deg') + ' ' + esc(k.t) + '</a>'; }).join('<br>') : '<span class="muted small">-</span>']; }), 'ยังไม่มีข้อมูล');
+  });
+} };
+K.pages.contact = { title: 'ติดต่อเรา', icon: 'envelope', menu: true, public: true, group: 'เว็บไซต์', render: function () {
+  return api('~contactInfo').then(function (c) {
+    return '<div class="grid g2"><div class="card top"><h3>' + ic('geo-alt') + ' ' + esc(K.boot.school) + '</h3><p>' + esc(c.address).replace(/\n/g, '<br>') + '</p><p>' + ic('telephone') + ' ' + esc(c.phone) + '<br>' + ic('envelope') + ' ' + esc(c.email) + (c.facebook ? '<br>' + ic('facebook') + ' <a href="' + esc(c.facebook) + '" target="_blank">Facebook</a>' : '') + '</p>' + (c.map ? '<iframe src="' + esc(c.map) + '" style="width:100%;height:300px;border:0;border-radius:12px" loading="lazy"></iframe>' : '') + '</div>' +
+      '<form class="card top" id="ctForm"><h3>' + ic('chat-dots') + ' ส่งข้อความ / ร้องเรียน / สอบถาม</h3><div class="row2"><div class="fld"><label>ชื่อ <span class="req">*</span></label><input name="name" required></div><div class="fld"><label>เบอร์โทร / อีเมล</label><input name="contact"></div></div><div class="fld"><label>เรื่อง</label><input name="subject"></div><div class="fld"><label>ข้อความ <span class="req">*</span></label><textarea name="body" rows="5" required></textarea></div><input name="website" class="hide" tabindex="-1" autocomplete="off"><button class="btn btn-block">' + ic('send') + ' ส่งข้อความ</button></form></div>';
+  });
+}, after: function () { $('#ctForm').onsubmit = function (e) { e.preventDefault(); var f = this; api('sendMessage', formData(f)).then(function () { f.reset(); toast('ส่งข้อความแล้ว ขอบคุณครับ/ค่ะ', 'success'); }); }; } };
+
+/* ---------- ระบบจัดการ ---------- */
+K.pages.dashboard = { title: 'ภาพรวม', icon: 'speedometer2', menu: true, group: 'จัดการเนื้อหา', roles: ['admin', 'editor'], render: function () {
+  return api('dashboard', K.token).then(function (d) {
+    return '<div class="tg-hero"><div class="emo">🌐</div><div><b>สวัสดี ' + esc(K.user.name) + '</b><br><span style="opacity:.9">ลิงก์เว็บไซต์: ' + esc(K.boot.url || '') + '</span></div><a class="st" href="#/editpost/new" style="color:inherit;text-decoration:none">' + ic('plus-lg') + ' เขียนข่าว</a></div>' +
+      '<div class="adm-kpis">' + kpi('k1', d.posts, 'ข่าว/กิจกรรม', 'newspaper', '#/posts') + kpi('k5', num(d.views, 0), 'ยอดเข้าชมข่าว', 'eye') + kpi('k3', d.docs, 'เอกสารดาวน์โหลด', 'file-earmark', '#/docs') + kpi('k2', d.unread, 'ข้อความยังไม่อ่าน', 'envelope', '#/messages') + '</div>' +
+      '<div class="grid g2"><div class="card top"><h3>' + ic('graph-up') + ' ข่าวยอดนิยม</h3>' + d.top.map(function (p) { return '<a class="list-row" style="text-decoration:none;color:inherit" href="#/editpost/' + esc(p.id) + '"><span class="grow">' + esc(p.title) + '</span>' + badge(num(p.views, 0), 'b0', 'eye') + '</a>'; }).join('') + '</div><div class="card top"><h3>' + ic('clock-history') + ' ข่าวล่าสุด</h3>' + d.latest.map(function (p) { return '<a class="list-row" style="text-decoration:none;color:inherit" href="#/editpost/' + esc(p.id) + '"><span class="grow">' + esc(p.title) + '</span><span class="small muted">' + thd(p.post_date) + '</span></a>'; }).join('') + '</div></div>' +
+      '<p><button class="btn btn-light" onclick="K.user=null;shell();go(\'home\')">' + ic('globe2') + ' ดูหน้าเว็บไซต์ (ยังล็อกอินอยู่ กลับมาที่เมนูจัดการได้โดยกด F5)</button></p>';
+  });
+} };
+K.pages.posts = { title: 'ข่าว/กิจกรรม', icon: 'newspaper', menu: true, group: 'จัดการเนื้อหา', roles: ['admin', 'editor'], render: function (arg) {
+  var p = String(arg || '').split('~'), cat = p[0] || '', q = p[1] || '';
+  return api('listPosts', K.token, { cat: cat, q: q }).then(function (l) {
+    return '<div class="pg-head"><h2>' + ic('newspaper') + ' ข่าว/กิจกรรม ' + badge(l.length + ' รายการ') + '</h2><span class="sp"></span><a class="btn" href="#/editpost/new">' + ic('plus-lg') + ' เขียนข่าว</a></div>' +
+      '<div class="filter-bar"><select class="inp" style="width:auto" onchange="go(\'posts\',this.value+\'~' + esc(q) + '\')"><option value="">ทุกหมวด</option>' + X().cats.map(function (c) { return '<option' + (c === cat ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('') + '</select><input class="inp" style="width:auto" placeholder="ค้นหา" value="' + esc(q) + '" onchange="go(\'posts\',\'' + esc(cat) + '~\'+this.value)"></div>' +
+      table(['ข่าว', 'หมวด', 'วันที่', 'ภาพ', 'เข้าชม', 'สถานะ', ''], l.map(function (x) { return ['<b>' + esc(x.title) + '</b>' + (x.pinned ? ' ' + badge('ปักหมุด', 'b3', 'pin') : ''), badge(x.category, 'b0'), thd(x.post_date), { cls: 'num', h: x.nimg }, { cls: 'num', h: num(x.views, 0) }, x.published ? badge('เผยแพร่', 'b1') : badge('ฉบับร่าง', 'b7'), (x.mine || K.user.role === 'admin') ? '<a class="icon-btn sm" href="#/editpost/' + esc(x.id) + '">' + ic('pencil') + '</a>' : '']; }), 'ยังไม่มีข่าว');
+  });
+} };
+function edBar(id) { var b = function (t, l) { return '<button type="button" class="btn btn-light btn-sm" onclick="edWrap(\'' + id + '\',\'' + t + '\')">' + l + '</button>'; }; return '<div class="ed-bar">' + b('b', '<b>B</b>') + b('i', '<i>I</i>') + b('h3', 'หัวข้อ') + b('p', '¶ ย่อหน้า') + b('li', '• รายการ') + '<button type="button" class="btn btn-light btn-sm" onclick="edLink(\'' + id + '\')">' + ic('link') + ' ลิงก์</button><button type="button" class="btn btn-light btn-sm" onclick="edYt(\'' + id + '\')">' + ic('youtube') + ' YouTube</button><button type="button" class="btn btn-light btn-sm" onclick="edPrev(\'' + id + '\')">' + ic('eye') + ' ดูตัวอย่าง</button></div>'; }
+function edWrap(id, t) { var a = $('#' + id), s = a.selectionStart, e = a.selectionEnd, x = a.value.slice(s, e) || 'ข้อความ', o = t === 'li' ? '<ul><li>' + x.split('\n').join('</li><li>') + '</li></ul>' : '<' + t + '>' + x + '</' + t + '>'; a.setRangeText(o, s, e, 'end'); a.focus(); }
+function edLink(id) { var u = prompt('ลิงก์ (https://...)'); if (!u) return; var a = $('#' + id), x = a.value.slice(a.selectionStart, a.selectionEnd) || u; a.setRangeText('<a href="' + u.replace(/"/g, '') + '" target="_blank">' + x + '</a>', a.selectionStart, a.selectionEnd, 'end'); }
+function edYt(id) { var u = prompt('ลิงก์ YouTube'), m = u && u.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/); if (!m) return; var a = $('#' + id); a.setRangeText('<iframe src="https://www.youtube.com/embed/' + m[1] + '"></iframe>', a.selectionStart, a.selectionEnd, 'end'); }
+function autoP(h) { return /<(p|h\d|ul|ol|table|div|blockquote)\b/i.test(h) ? h : '<p>' + esc(h).replace(/\n{2,}/g, '</p><p>').replace(/\n/g, '<br>') + '</p>'; }
+function edPrev(id) { modal('ตัวอย่าง', '<div class="post-c">' + autoP($('#' + id).value).replace(/<script[\s\S]*?<\/script>/gi, '') + '</div>', 'eye'); }
+K.pages.editpost = { title: 'เขียน/แก้ไขข่าว', icon: 'pencil-square', roles: ['admin', 'editor'], render: function (id) {
+  return (id && id !== 'new' ? api('getPost', K.token, id) : Promise.resolve({ category: X().cats[0], post_date: todayStr(), published: true, images: [], body: '' })).then(function (p) {
+    K._post = p;
+    return '<form id="psForm"><div class="pg-head"><h2>' + ic('pencil-square') + ' ' + (p.id ? 'แก้ไขข่าว' : 'เขียนข่าวใหม่') + '</h2><span class="sp"></span><a class="btn btn-light" href="#/posts">' + ic('arrow-left') + ' กลับ</a></div><div class="grid g-side"><div class="card top">' +
+      '<div class="fld"><label>หัวข้อข่าว <span class="req">*</span></label><input name="title" value="' + esc(p.title || '') + '" required></div><div class="fld"><label>เนื้อหา</label>' + edBar('psBody') + '<textarea name="body" id="psBody" rows="14" style="font-family:monospace">' + esc(p.body) + '</textarea><div class="help">รองรับ HTML พื้นฐาน · ขึ้นบรรทัดใหม่ 2 ครั้ง = ย่อหน้าใหม่</div></div>' +
+      '<div class="fld"><label>อัลบั้มภาพ (เลือกได้หลายรูป ระบบย่อขนาดให้อัตโนมัติ)</label><input type="file" id="psGal" accept="image/*" multiple>' + (p.images.length ? '<div class="help">ติ๊กรูปที่ต้องการลบ</div><div class="thumbs">' + p.images.map(function (s) { return '<label><input type="checkbox" class="rmImg" value="' + esc(s) + '"><img src="' + esc(s) + '"></label>'; }).join('') + '</div>' : '') + '</div></div>' +
+      '<div><div class="card top"><div class="fld"><label>หมวด</label><select name="category">' + X().cats.map(function (c) { return '<option' + (c === p.category ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('') + '</select></div><div class="fld"><label>วันที่</label><input type="date" name="post_date" value="' + esc(p.post_date || '') + '"></div>' +
+      '<label class="chk"><input type="checkbox" name="published"' + (p.published ? ' checked' : '') + '> เผยแพร่</label><label class="chk"><input type="checkbox" name="pinned"' + (p.pinned ? ' checked' : '') + '> ปักหมุดหน้าแรก</label>' +
+      '<div class="fld"><label>ภาพปก</label><input type="file" id="psCover" accept="image/*">' + (p.ownCover ? '<img src="' + esc(p.ownCover) + '" style="width:100%;border-radius:10px;margin-top:6px"><label class="chk"><input type="checkbox" name="cover_clear"> ลบภาพปก</label>' : '<div class="help">ไม่ใส่ = ใช้รูปแรกของอัลบั้ม</div>') + '</div>' +
+      '<div class="fld"><label>ไฟล์แนบ (PDF/Word ≤ 10 MB)</label><input type="file" id="psAttach">' + (p.attach ? '<div class="help"><a href="' + esc(p.attach) + '" target="_blank">ไฟล์เดิม</a> <label class="chk" style="display:inline-flex"><input type="checkbox" name="attach_clear"> ลบ</label></div>' : '') + '</div>' +
+      '<button class="btn btn-lg btn-block">' + ic('save') + ' บันทึก</button>' + (p.id ? '<button type="button" class="btn btn-danger btn-block" style="margin-top:8px" onclick="delPost(\'' + p.id + '\')">' + ic('trash3') + ' ลบข่าว</button><a class="btn btn-light btn-block" style="margin-top:8px" href="#/post/' + esc(p.id) + '">' + ic('eye') + ' ดูหน้าข่าว</a>' : '') + '</div></div></div></form>';
+  });
+}, after: function () {
+  $('#psForm').onsubmit = function (e) {
+    e.preventDefault(); var d = formData(this), p = K._post; if (p.id) d.id = p.id; d.body = autoP(d.body);
+    d.remove_imgs = $$('.rmImg').filter(function (c) { return c.checked; }).map(function (c) { return c.value; }).join('|');
+    var gal = Array.prototype.slice.call($('#psGal').files || []).slice(0, 30);
+    if (gal.length > 20 && !confirm('อัปโหลด ' + gal.length + ' รูป อาจใช้เวลาสักครู่ ดำเนินการต่อ?')) return;
+    Promise.all([readImage($('#psCover'), 1600), readFile($('#psAttach'), 10)].concat(gal.map(function (f) { return readImage({ files: [f] }, 1600); }))).then(function (r) {
+      return api('savePost', K.token, d, { cover: r[0], attach: r[1], gallery: r.slice(2).filter(Boolean) });
+    }).then(function (id) { toast('บันทึกแล้ว', 'success'); p.id ? route() : go('editpost', id); });
+  };
+} };
+function delPost(id) { if (confirm('ลบข่าวนี้?')) api('deletePost', K.token, id).then(function () { toast('ลบแล้ว', 'success'); go('posts'); }); }
+
+/* ---------- ตัวจัดการข้อมูลทั่วไป (บุคลากร เอกสาร ลิงก์ หน้าเว็บ ITA) ---------- */
+function crudPage(kind, cfg) {
+  return { title: cfg.title, icon: cfg.icon, menu: true, group: cfg.group || 'จัดการเนื้อหา', roles: cfg.roles || ['admin', 'editor'], render: function () {
+    return api('listItems', K.token, kind).then(function (l) {
+      K['_' + kind] = l;
+      return '<div class="pg-head"><h2>' + ic(cfg.icon) + ' ' + cfg.title + ' ' + badge(l.length + ' รายการ') + '</h2><span class="sp"></span>' + (cfg.noAdd ? '' : '<button class="btn" onclick="crudEdit(\'' + kind + '\')">' + ic('plus-lg') + ' เพิ่ม</button>') + '</div>' + (cfg.intro || '') +
+        table(cfg.heads.concat(['']), l.map(function (r, i) { return cfg.row(r).concat(['<button class="icon-btn sm" onclick="crudEdit(\'' + kind + '\',' + i + ')">' + ic('pencil') + '</button>']); }), 'ยังไม่มีข้อมูล');
+    });
+  } , cfg: cfg };
+}
+function crudEdit(kind, i) {
+  var cfg = K.pages[{ staff: 'staff_admin', docs: 'docs', links: 'links', pages: 'pages_admin', ita: 'ita_admin' }[kind]].cfg, r = i == null ? {} : K['_' + kind][i];
+  var html = cfg.fields.map(function (f) {
+    var v = f.value ? f.value(r) : r[f.n] == null ? (f.def || '') : r[f.n];
+    var inp = f.t === 'textarea' ? '<textarea name="' + f.n + '" rows="' + (f.rows || 3) + '">' + esc(v) + '</textarea>' : f.t === 'html' ? edBar('cr_' + f.n) + '<textarea name="' + f.n + '" id="cr_' + f.n + '" rows="12" style="font-family:monospace">' + esc(v) + '</textarea>' :
+      f.t === 'file' ? '<input type="file" id="crf_' + f.n + '"' + (f.accept ? ' accept="' + f.accept + '"' : '') + '>' + (r[f.n] ? '<div class="help"><a href="' + esc(r[f.n]) + '" target="_blank">ไฟล์/รูปเดิม</a> <label class="chk" style="display:inline-flex"><input type="checkbox" name="' + f.n + '_clear"> ลบ</label></div>' : '') :
+      f.t === 'check' ? '<label class="chk"><input type="checkbox" name="' + f.n + '"' + (v === '1' || v === true ? ' checked' : '') + '> ' + f.l + '</label>' : '<input name="' + f.n + '" type="' + (f.t || 'text') + '" value="' + esc(v) + '"' + (f.list ? ' list="dl_' + f.n + '"' : '') + (f.req ? ' required' : '') + '>' + (f.list ? '<datalist id="dl_' + f.n + '">' + f.list().map(function (o) { return '<option value="' + esc(o) + '">'; }).join('') + '</datalist>' : '');
+    return f.t === 'check' ? inp : '<div class="fld"><label>' + f.l + (f.req ? ' <span class="req">*</span>' : '') + '</label>' + inp + (f.help ? '<div class="help">' + f.help + '</div>' : '') + '</div>';
+  }).join('');
+  var b = modal((i == null ? 'เพิ่ม' : 'แก้ไข') + cfg.title, '<form id="crForm">' + html + '<div class="actions"><button class="btn">' + ic('save') + ' บันทึก</button>' + (i != null && !cfg.noDel ? '<button type="button" class="btn btn-danger" onclick="crudDel(\'' + kind + '\',\'' + esc(r.id) + '\')">' + ic('trash3') + ' ลบ</button>' : '') + '</div></form>', cfg.icon);
+  $('#crForm', b).onsubmit = function (e) {
+    e.preventDefault(); var d = formData(this); if (r.id) d.id = r.id;
+    cfg.fields.forEach(function (f) { if (f.t === 'html') d[f.n] = autoP(d[f.n] || ''); });
+    var fs = cfg.fields.filter(function (f) { return f.t === 'file'; });
+    Promise.all(fs.map(function (f) { return f.accept === 'image/*' ? readImage($('#crf_' + f.n), f.max || 1200) : readFile($('#crf_' + f.n), 10); })).then(function (res) { var files = {}; fs.forEach(function (f, k) { if (res[k]) files[f.n] = res[k]; }); return api('saveItem', K.token, kind, d, files); })
+      .then(function () { closeModal(); toast('บันทึกแล้ว', 'success'); boot(true).then(route); });
+  };
+}
+function crudDel(kind, id) { if (confirm('ลบรายการนี้?')) api('deleteItem', K.token, kind, id).then(function () { closeModal(); toast('ลบแล้ว', 'success'); boot(true).then(route); }); }
+function cats(kind, key) { var s = {}; (K['_' + kind] || []).forEach(function (r) { if (r[key]) s[r[key]] = 1; }); return Object.keys(s); }
+K.pages.docs = crudPage('docs', { title: 'เอกสารดาวน์โหลด', icon: 'file-earmark-arrow-down', heads: ['เอกสาร', 'หมวด', 'ดาวน์โหลด'], row: function (r) { return ['<b>' + esc(r.title) + '</b><div class="small muted">' + esc(r.file ? 'ไฟล์ในระบบ' : r.link) + '</div>', esc(r.category), { cls: 'num', h: num(r.downloads, 0) }]; },
+  fields: [{ n: 'title', l: 'ชื่อเอกสาร', req: 1 }, { n: 'category', l: 'หมวด', list: function () { return cats('docs', 'category').concat(['แผนงาน', 'รายงาน', 'แบบฟอร์ม', 'คู่มือ']); } }, { n: 'file', l: 'อัปโหลดไฟล์ (≤ 10 MB)', t: 'file' }, { n: 'link', l: 'หรือใส่ลิงก์ (Google Drive ฯลฯ)', help: 'ถ้ามีไฟล์อัปโหลด ระบบใช้ไฟล์ก่อน' }] });
+K.pages.pages_admin = crudPage('pages', { title: 'หน้าเว็บ (เกี่ยวกับเรา)', icon: 'file-richtext', roles: ['admin'], heads: ['หน้า', 'ลิงก์', 'เมนูบน', 'ปรับปรุง'], row: function (r) { return ['<b>' + esc(r.title) + '</b>', '<code>#/page/' + esc(r.slug) + '</code>', r.in_menu === '1' ? badge('แสดง', 'b1') : '-', thd(r.updated_at)]; },
+  intro: '<div class="alert info small">' + ic('info-circle') + ' 3 หน้าแรกที่ติ๊ก "แสดงในเมนูบน" จะอยู่บนแถบเมนูของเว็บไซต์ (เรียงตามลำดับ)</div>',
+  fields: [{ n: 'title', l: 'ชื่อหน้า', req: 1 }, { n: 'slug', l: 'ชื่อลิงก์ (ภาษาอังกฤษ a-z 0-9 -)', help: 'เช่น about, vision' }, { n: 'body', l: 'เนื้อหา', t: 'html' }, { n: 'in_menu', l: 'แสดงในเมนูบน', t: 'check', def: '1' }, { n: 'sort', l: 'ลำดับ', t: 'number' }] });
+K.pages.staff_admin = crudPage('staff', { title: 'บุคลากร', icon: 'person-vcard', heads: ['ชื่อ', 'ตำแหน่ง', 'กลุ่มสาระ/ฝ่าย', 'ลำดับ'], row: function (r) { return [(r.photo ? '<img src="' + esc(r.photo) + '" style="width:36px;height:42px;object-fit:cover;border-radius:6px;vertical-align:middle;margin-right:6px">' : '') + '<b>' + esc(r.name) + '</b>', esc(r.position), esc(r.dept), { cls: 'num', h: r.sort }]; },
+  fields: [{ n: 'name', l: 'ชื่อ-นามสกุล', req: 1 }, { n: 'position', l: 'ตำแหน่ง' }, { n: 'dept', l: 'กลุ่มสาระ/ฝ่าย', list: function () { return cats('staff', 'dept').concat(['ผู้บริหาร', 'กลุ่มสาระการเรียนรู้ภาษาไทย', 'กลุ่มสาระการเรียนรู้คณิตศาสตร์', 'กลุ่มสาระการเรียนรู้วิทยาศาสตร์และเทคโนโลยี', 'บุคลากรสนับสนุน']); } }, { n: 'photo', l: 'รูปถ่าย', t: 'file', accept: 'image/*', max: 500 }, { n: 'phone', l: 'โทรศัพท์' }, { n: 'email', l: 'อีเมล' }, { n: 'sort', l: 'ลำดับ (น้อย = แสดงก่อน)', t: 'number' }] });
+K.pages.ita_admin = crudPage('ita', { title: 'ข้อมูล ITA', icon: 'shield-check', heads: ['ตัวชี้วัด', 'รายการ', 'ลิงก์'], row: function (r) { var l = []; try { l = JSON.parse(r.links || '[]'); } catch (e) {} return ['<b>' + esc(r.code) + '</b>', esc(r.title), l.length ? badge(l.length + ' ลิงก์', 'b1') : badge('ยังไม่มี', 'b7')]; },
+  fields: [{ n: 'code', l: 'รหัสตัวชี้วัด (เช่น O1)' }, { n: 'title', l: 'รายการ', req: 1 }, { n: 'links_text', l: 'ลิงก์หลักฐาน (1 บรรทัด = ชื่อ | https://…)', t: 'textarea', rows: 4, value: function (r) { var l = []; try { l = JSON.parse(r.links || '[]'); } catch (e) {} return l.map(function (k) { return k.t + ' | ' + k.u; }).join('\n'); } }, { n: 'sort', l: 'ลำดับ', t: 'number' }] });
+K.pages.links = crudPage('links', { title: 'ลิงก์ด่วน/แบนเนอร์', icon: 'link-45deg', heads: ['ชื่อ', 'ลิงก์', 'ลำดับ'], row: function (r) { return [(r.image ? '<img src="' + esc(r.image) + '" style="height:32px;border-radius:6px;vertical-align:middle;margin-right:6px">' : '') + '<b>' + esc(r.title) + '</b>', '<span class="small">' + esc(r.url) + '</span>', { cls: 'num', h: r.sort }]; },
+  fields: [{ n: 'title', l: 'ชื่อ', req: 1 }, { n: 'url', l: 'ลิงก์ (https://…)' }, { n: 'image', l: 'รูปแบนเนอร์ (ไม่บังคับ)', t: 'file', accept: 'image/*', max: 1600 }, { n: 'sort', l: 'ลำดับ', t: 'number' }] });
+K.pages.messages = { title: 'ข้อความติดต่อ', icon: 'envelope', menu: true, group: 'จัดการเนื้อหา', roles: ['admin', 'editor'], render: function () {
+  return api('listMessages', K.token).then(function (l) {
+    return '<div class="pg-head"><h2>' + ic('envelope') + ' ข้อความจากเว็บไซต์ ' + badge(l.filter(function (m) { return !m.is_read; }).length + ' ยังไม่อ่าน', 'b3') + '</h2></div>' + (l.length ? l.map(function (m) { return '<div class="card" style="' + (m.is_read ? '' : 'border-left:5px solid #e11d48') + '"><div style="display:flex;gap:8px"><div class="grow"><b>' + esc(m.subject || '(ไม่มีหัวเรื่อง)') + '</b><div class="small muted">' + esc(m.name) + ' · ' + esc(m.contact) + ' · ' + thd(m.created_at, false, true) + '</div></div>' + (m.is_read ? '' : '<button class="btn btn-light btn-sm" onclick="api(\'markMessage\',K.token,\'' + m.id + '\').then(route)">' + ic('check2') + ' อ่านแล้ว</button>') + '<button class="icon-btn sm" onclick="if(confirm(\'ลบข้อความ?\'))api(\'markMessage\',K.token,\'' + m.id + '\',true).then(route)">' + ic('trash3') + '</button></div><p style="margin:8px 0 0;white-space:pre-wrap">' + esc(m.body) + '</p></div>'; }).join('') : '<div class="card center muted">ยังไม่มีข้อความ</div>');
+  });
+} };
+/* ---------- คู่มือ ---------- */
+K.pages.manual = { title: 'คู่มือการใช้งาน', icon: 'book', menu: true, group: 'ช่วยเหลือ', roles: ['admin', 'editor'], render: function () {
+  var steps = [['s1', 'gear', 'ตั้งค่าเว็บไซต์', 'เมนู <b>ตั้งค่าระบบ</b>: ชื่อโรงเรียน โลโก้ สีประจำโรงเรียน คำขวัญ ภาพหน้าปก สารจากผู้อำนวยการ ประกาศวิ่ง ตัวเลขสถิติ ที่อยู่ เบอร์โทร แผนที่ Google Maps'],
+    ['s3', 'newspaper', 'เขียนข่าว/กิจกรรม', 'เมนู <b>ข่าว/กิจกรรม</b> → <b>เขียนข่าว</b> ใส่ภาพปก อัลบั้มภาพหลายรูป (ระบบย่อขนาดให้) ไฟล์แนบ ฝัง YouTube ปักหมุดหน้าแรก · ผู้เขียนข่าวแก้ไขได้เฉพาะข่าวของตนเอง'],
+    ['s4', 'collection', 'หน้าเว็บ บุคลากร เอกสาร ITA', 'แก้ไขหน้าเกี่ยวกับเรา (ประวัติ วิสัยทัศน์ โครงสร้าง) เพิ่มทำเนียบบุคลากรพร้อมรูป เอกสารดาวน์โหลด (ไฟล์/ลิงก์ Drive) และหลักฐาน ITA/OIT รายตัวชี้วัด'],
+    ['s5', 'envelope', 'ข้อความติดต่อ', 'ผู้ปกครอง/ประชาชนส่งข้อความจากหน้า <b>ติดต่อ</b> ระบบแจ้งเตือนเข้า LINE/Telegram และเก็บไว้ในเมนู <b>ข้อความติดต่อ</b>'],
+    ['s2', 'exclamation-triangle', 'ข้อจำกัดของเว็บบน Google Apps Script', 'ที่อยู่เว็บเป็น <code>script.google.com/macros/s/…/exec</code> ตั้งชื่อโดเมนเองไม่ได้ และ Google ค้นหาเจอได้ยาก (ไม่เหมาะกับ SEO) · บัญชี Gmail ทั่วไปจะมีแถบเตือน "แอปนี้สร้างโดยผู้ใช้อื่น" ด้านบน (บัญชี Google Workspace ของโรงเรียนไม่มีแถบนี้) · ถ้าต้องการโดเมนของโรงเรียน ใช้เวอร์ชัน PHP + MySQL แทน'],
+    ['s6', 'lightbulb', 'เคล็ดลับ', 'ฝังเว็บนี้ใน <b>Google Sites</b> (แทรก → ฝัง → URL) เพื่อใช้ชื่อเว็บ sites.google.com ของโรงเรียน · ทำ QR Code ลิงก์เว็บติดหน้าโรงเรียน · ใช้บัญชีกลางของโรงเรียนติดตั้งระบบ']];
+  return '<div class="tg-hero"><div class="emo">📘</div><div><b>คู่มือ ' + esc(APP.name) + '</b><br><span style="opacity:.9">เวอร์ชัน ' + APP.version + '</span></div></div><div class="grid g2">' +
+    steps.map(function (s) { return '<div class="sec ' + s[0] + '"><h3>' + ic(s[1]) + ' ' + s[2] + '</h3><div class="in">' + s[3] + '</div></div>'; }).join('') + '</div><p class="small muted center">พัฒนาโดย KruJet · <a href="https://app.krujet.com" target="_blank">app.krujet.com</a></p>';
+} };
+K.pages.users.title = 'ผู้ใช้งาน';
+(function () { var order = ['home', 'news', 'post', 'page', 'staff', 'downloads', 'ita', 'contact', 'dashboard', 'posts', 'editpost', 'docs', 'pages_admin', 'staff_admin', 'ita_admin', 'links', 'messages', 'users', 'settings', 'manual', 'profile'], p = {}; order.forEach(function (k) { p[k] = K.pages[k]; }); K.pages = p; })();
+</script>
